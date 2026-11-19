@@ -120,11 +120,13 @@ export const breakdown = [
 export const associates = [
   {
     name: 'Thabi Consulting',
+    website: 'https://thabi.co.za/',
     text:
       'A firm of Registered Auditors, Internal and IT Auditors, formally registered with SAICA, the Institute of Internal Auditors (IIA), the Association of Certified Fraud Examiners (ACFE) and ISACA. 100% black-owned, specialising in statutory, internal and IT audits.',
   },
   {
     name: 'ZA Makali Group (Pty) Ltd',
+    website: 'https://makaligroup.com/',
     text:
       'Specialists in fraud risk management services, with formal relationships with other forensic experts who assist — and remain part of the team — on a project basis.',
   },
@@ -138,8 +140,8 @@ export const associations = [
 ];
 
 export const contact = {
-  address: '80 Lyttelton Street, Clubview, Centurion',
-  addressLines: ['80 Lyttelton Street', 'Clubview, Centurion'],
+  address: 'Office 4A, 1262 Embankment Rd, Centurion Central, Centurion, 0157',
+  addressLines: ['Office 4A', '1262 Embankment Rd', 'Centurion Central, Centurion, 0157'],
   phone: '012 023 0382',
   phoneHref: 'tel:0120230382',
   email: 'Info@biaf.co.za',

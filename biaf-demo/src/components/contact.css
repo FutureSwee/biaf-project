@@ -5,6 +5,10 @@
   align-items: start;
 }
 
+.contact-section {
+  background: #e1e6f0;
+}
+
 .contact-info .section-title {
   max-width: 420px;
 }

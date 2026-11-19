@@ -53,14 +53,31 @@
   color: var(--text-muted);
 }
 
+.associate-website {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  color: var(--blue-500);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.associate-website:hover,
+.associate-website:focus-visible {
+  color: var(--blue-600);
+  text-decoration: underline;
+}
+
 /* ---------- Associations (professional bodies) ---------- */
 
 .associations {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 1px 1px, rgba(60, 90, 200, 0.12) 1px, transparent 0) 0 0 / 26px 26px,
-    linear-gradient(180deg, #ffffff 0%, #eef1f9 100%);
+    radial-gradient(circle at 1px 1px, rgba(60, 90, 200, 0.16) 1px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(180deg, #dbe5f8 0%, #c8d4ef 100%);
 }
 
 .associations-glow {
@@ -152,6 +169,13 @@
   transform: scale(1.25);
 }
 
+.association-logo-acfe {
+  width: 138%;
+  max-width: none;
+  max-height: 138%;
+  transform: scale(1.08);
+}
+
 .association:hover .association-badge {
   transform: translateY(-8px);
   background: linear-gradient(135deg, var(--blue-500, #3b6cff), #8fb0ff);
@@ -164,6 +188,10 @@
 
 .association:hover .association-logo-saica {
   transform: scale(1.32);
+}
+
+.association:hover .association-logo-acfe {
+  transform: scale(1.16);
 }
 
 .association h3 {

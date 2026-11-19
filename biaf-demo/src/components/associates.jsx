@@ -66,6 +66,14 @@ export default function Associates() {
                 </div>
                 <h3>{a.name}</h3>
                 <p>{a.text}</p>
+                <a
+                  className="associate-website"
+                  href={a.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit website <span aria-hidden="true">↗</span>
+                </a>
               </article>
             ))}
           </div>

@@ -37,6 +37,12 @@ const Mail = () => (
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   </svg>
 );
+const Clock = () => (
+  <svg {...icon}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 6v6l4 2" />
+  </svg>
+);
 const Arrow = () => (
   <svg {...icon} width="16" height="16">
     <path d="M5 12h14" />
@@ -91,7 +97,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section section-tint">
+    <section id="contact" className="section section-tint contact-section">
       <div className="biaf-container contact-grid">
         <div className="contact-info">
           <span className="section-eyebrow">{sections.contact.eyebrow}</span>
@@ -102,7 +108,21 @@ export default function Contact() {
               <span className="contact-icon"><MapPin /></span>
               <div>
                 <strong>Address</strong>
-                <span>{contact.address}</span>
+                <span>
+                  {contact.addressLines.map((line, index) => (
+                    <React.Fragment key={line}>
+                      {index > 0 && <br />}
+                      {line}
+                    </React.Fragment>
+                  ))}
+                </span>
+              </div>
+            </li>
+            <li>
+              <span className="contact-icon"><Clock /></span>
+              <div>
+                <strong>Operating hours</strong>
+                <span>7:30 to 16:30</span>
               </div>
             </li>
             <li>
