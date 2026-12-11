@@ -181,3 +181,174 @@
     gap: 0;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Step-by-step form                                                   */
+/* ------------------------------------------------------------------ */
+
+.wizard { min-height: 440px; display: flex; flex-direction: column; }
+.wizard h3 { margin-bottom: 1.1rem; }
+
+.wiz-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #e8edf8;
+  overflow: hidden;
+}
+.wiz-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue-500);
+  transition: width 0.35s ease;
+}
+.wiz-count {
+  margin: 0.55rem 0 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.wiz-step { flex: 1; animation: wiz-in 0.28s ease both; }
+.wiz-step.back { animation-name: wiz-in-back; }
+@keyframes wiz-in      { from { opacity: 0; transform: translateX(18px); }  to { opacity: 1; transform: none; } }
+@keyframes wiz-in-back { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+
+.wiz-q {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-dark);
+}
+.wiz-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.wiz-q:not(:has(+ .wiz-sub)) { margin-bottom: 1.25rem; }
+
+/* Big single-choice cards */
+.wiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.wiz-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  text-align: left;
+  font-family: var(--font-sans);
+  border: 1px solid #e3e8f3;
+  border-radius: 14px;
+  background: #f1f4fb;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.wiz-choice strong { font-family: var(--font-display); font-size: 0.98rem; color: var(--text-dark); }
+.wiz-choice span   { font-size: 0.82rem; color: var(--text-muted); }
+.wiz-choice:hover  { background: #fff; border-color: var(--blue-500); transform: translateY(-1px); }
+.wiz-choice.selected {
+  background: #fff;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+/* Multi-select pills */
+.wiz-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.wiz-chip {
+  padding: 0.6rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  border: 1px solid #e3e8f3;
+  border-radius: 999px;
+  background: #f1f4fb;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.wiz-chip:hover { border-color: var(--blue-500); background: #fff; }
+.wiz-chip.selected { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+
+.wizard button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* Buttons row */
+.wiz-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.wiz-actions .btn-send { margin: 0 0 0 auto; }
+.wiz-back,
+.wiz-skip,
+.wiz-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.4rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.wiz-back:hover,
+.wiz-skip:hover,
+.wiz-link:hover { color: var(--blue-500); }
+.wiz-skip-solo { margin-top: 0.75rem; align-self: flex-end; }
+
+.wiz-error {
+  min-height: 1.3em;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+.wizard .form-status { margin-top: 0.25rem; }
+
+/* Thank-you state */
+.wiz-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  animation: wiz-in 0.35s ease both;
+}
+.wiz-done-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+}
+.wizard .wiz-done h3 { margin: 0; }
+.wiz-done p { margin: 0 0 0.75rem; color: var(--text-muted); }
+
+@media (max-width: 560px) {
+  .wiz-choices { grid-template-columns: 1fr; }
+  .wiz-actions { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiz-step, .wiz-done { animation: none; }
+  .wiz-progress span { transition: none; }
+}
